@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLens — Pitch Deck</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,500;1,500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+
+  <style>
+    :root {
+      --cream: #F5F2EC;
+      --ink: #1A1814;
+      --ink-soft: #5A5650;
+      --ink-muted: #9A958F;
+      --accent: #2C2C2C;
+      --rule: #E0DDD6;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Instrument Sans', sans-serif;
+    }
+
+    .reveal-viewport {
+      background: var(--cream);
+    }
+
+    .reveal {
+      font-family: var(--sans);
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .reveal .slides section {
+      text-align: left;
+      padding: 0;
+      height: 100%;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── SLIDE WRAPPER ── */
+    .slide-inner {
+      width: 100%;
+      height: 100%;
+      padding: 64px 80px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* ── SLIDE NUMBER ── */
+    .slide-num {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* ── LOGO MARK ── */
+    .logo-mark {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 20px;
+    }
+
+    /* ── BOTTOM BAR ── */
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+    }
+
+    .bottom-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ── CONTENT AREA ── */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .reveal h1 {
+      font-family: var(--serif);
+      font-size: 3.2em;
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ink);
+      margin: 0 0 0.3em;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal h2 {
+      font-family: var(--serif);
+      font-size: 2.4em;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 0 0 0.5em;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal h3 {
+      font-family: var(--sans);
+      font-size: 0.72em;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 1.4em;
+    }
+
+    .reveal p {
+      font-family: var(--sans);
+      font-size: 0.95em;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ── SLIDE 1 — TEAM ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 80px;
+      margin-top: 48px;
+    }
+
+    .team-field {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      margin-bottom: 32px;
+    }
+
+    .team-field-label {
+      font-family: var(--sans);
+      font-size: 0.65em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .team-field-value {
+      font-family: var(--serif);
+      font-size: 1.25em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .team-field-sub {
+      font-family: var(--sans);
+      font-size: 0.78em;
+      color: var(--ink-soft);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ── SLIDE 2 — PRODUCT ── */
+    .product-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0 48px;
+      margin-top: 40px;
+    }
+
+    .product-col {
+      border-top: 1px solid var(--rule);
+      padding-top: 20px;
+    }
+
+    .product-col-label {
+      font-family: var(--sans);
+      font-size: 0.62em;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-col-text {
+      font-family: var(--serif);
+      font-size: 1.05em;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .one-liner {
+      font-family: var(--serif);
+      font-size: 1.8em;
+      color: var(--ink);
+      line-height: 1.25;
+      max-width: 680px;
+      margin-bottom: 0;
+    }
+
+    .one-liner em {
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* ── SLIDE 3 — DEMO ── */
+    .demo-placeholder {
+      flex: 1;
+      border: 1.5px dashed var(--rule);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 32px 0;
+      background: rgba(255,255,255,0.5);
+      min-height: 320px;
+    }
+
+    .demo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .demo-icon svg {
+      fill: var(--cream);
+    }
+
+    .demo-hint {
+      font-family: var(--sans);
+      font-size: 0.72em;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── TECH PILLS ── */
+    .tech-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .pill {
+      font-family: var(--sans);
+      font-size: 0.65em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      padding: 5px 14px;
+    }
+
+    /* ── REVEAL OVERRIDES ── */
+    .reveal .progress {
+      color: var(--ink);
+      height: 1px;
+    }
+
+    .reveal .controls {
+      display: none !important;
+    }
+
+    .reveal .slide-number {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══ SLIDE 1 — TEAM ══ -->
+    <section>
+      <div class="slide-inner">
+        <div class="top-bar">
+          <span class="logo-mark">LearnLens</span>
+          <span class="slide-num">01 / Team</span>
+        </div>
+
+        <div class="content">
+          <h3>Introduction</h3>
+          <h2>Solo builder.<br>One problem.<br>One product.</h2>
+
+          <div class="team-grid">
+            <div>
+              <div class="team-field">
+                <div class="team-field-label">Builder</div>
+                <div class="team-field-value">Jihyeon (Jenna) Jang</div>
+                <div class="team-field-sub">AI Product Designer</div>
+              </div>
+              <div class="team-field">
+                <div class="team-field-label">Education</div>
+                <div class="team-field-value">Academy of Art University</div>
+                <div class="team-field-sub">M.A. Interaction & UI/UX Design</div>
+              </div>
+            </div>
+            <div>
+              <div class="team-field">
+                <div class="team-field-label">Current Role</div>
+                <div class="team-field-value">Creative Partner, Reve</div>
+                <div class="team-field-sub">Visualizing ideas across AI-native interfaces</div>
+              </div>
+              <div class="team-field">
+                <div class="team-field-label">Problem Fit</div>
+                <div class="team-field-value">Designing for how people learn</div>
+                <div class="team-field-sub">Focused on adaptive, AI-driven educational UX</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <span class="bottom-label">Beta Super Hackathon · May 2026</span>
+          <span class="bottom-label">Computer History Museum</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 2 — PRODUCT ══ -->
+    <section>
+      <div class="slide-inner">
+        <div class="top-bar">
+          <span class="logo-mark">LearnLens</span>
+          <span class="slide-num">02 / Product</span>
+        </div>
+
+        <div class="content">
+          <h3>Overview</h3>
+          <p class="one-liner">Any concept. Any level.<br><em>Explained in seconds, as a video.</em></p>
+
+          <div class="product-row">
+            <div class="product-col">
+              <div class="product-col-label">Problem</div>
+              <div class="product-col-text">Most learning content is static, one-size-fits-all. A beginner and an expert get the same explanation — and neither gets what they need.</div>
+            </div>
+            <div class="product-col">
+              <div class="product-col-label">Solution</div>
+              <div class="product-col-text">LearnLens generates a short narrated video tailored to the learner's level — using LLM scripting and AI video generation. Type a concept, pick a level, get a video.</div>
+            </div>
+            <div class="product-col">
+              <div class="product-col-label">Built with</div>
+              <div class="product-col-text">Z.AI for adaptive scripting, Seedance 2.0 for video generation, deployed on Butterbase.</div>
+              <div class="tech-pills">
+                <span class="pill">Z.AI</span>
+                <span class="pill">Seedance 2.0</span>
+                <span class="pill">Butterbase</span>
+                <span class="pill">React</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <span class="bottom-label">learnlens.butterbase.dev</span>
+          <span class="bottom-label">AI Explainer Studio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SLIDE 3 — DEMO ══ -->
+    <section>
+      <div class="slide-inner">
+        <div class="top-bar">
+          <span class="logo-mark">LearnLens</span>
+          <span class="slide-num">03 / Demo</span>
+        </div>
+
+        <div class="content">
+          <h3>Live Product</h3>
+          <h2>See it work.</h2>
+
+          <div class="demo-placeholder">
+            <div class="demo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="demo-hint">Insert demo video here</span>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <span class="bottom-label">learnlens.butterbase.dev</span>
+          <span class="bottom-label">Beta Super Hackathon · May 2026</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0,
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'slow',
+    controls: false,
+    progress: true,
+    slideNumber: false,
+    backgroundTransition: 'fade',
+  });
+</script>
+
+</body>
+</html>
